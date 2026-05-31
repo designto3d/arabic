@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #FFFFFF;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+}
+.logo { font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: #0F172A; text-decoration: none;}
+.logo span { color: #BE123C; }
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { color: #64748B; text-decoration: none; font-size: 15px; font-weight: 600; transition: 0.3s; }
+.nav-links a:hover { color: #BE123C; }
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+    transition: 0.3s;
+    text-align: center;
+}
+.btn-primary { background-color: #BE123C; color: #FFFFFF; }
+.btn-primary:hover { background-color: #9F1032; box-shadow: 0 4px 10px rgba(190, 18, 60, 0.3); }
+.btn-outline { border: 2px solid #F59E0B; color: #D97706; background: transparent; }
+.btn-outline:hover { background-color: #F59E0B; color: #FFFFFF; }
+
+/* Hero Section (Desktop Default) */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    background: linear-gradient(to right, rgba(255,255,255,1) 25%, rgba(255,255,255,0.1)), url('images/hero-bg.jpg') no-repeat center right / cover;
+}
+.hero-content { max-width: 700px; } /* Made wider for bigger text */
+.badge { 
+    background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;
+    padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+    margin-bottom: 25px; display: inline-block; 
+}
+.hero h1 { font-size: 80px; line-height: 1.1; margin-bottom: 20px; color: #0F172A; letter-spacing: -1.5px;} /* Massive Text */
+.hero p { font-size: 22px; color: #475569; margin-bottom: 35px; font-style: italic; } /* Bigger subtext */
+.hero-btns { display: flex; gap: 15px; }
+
+/* Grid Sections */
+.section-header { text-align: center; padding: 60px 20px 40px; }
+.section-header h1 { font-size: 40px; margin-bottom: 10px; color: #0F172A; }
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 0 5%;
+    max-width: 1200px;
+    margin: 0 auto 60px;
+}
+
+/* PERFECTED CARDS (Fixes the Add to Cart alignment) */
+.card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* This forces the footer to the bottom */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border-color: #F59E0B;
+}
+.card img { width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid #E2E8F0; }
+.card-content { 
+    padding: 24px; 
+    display: flex; 
+    flex-direction: column; 
+    flex-grow: 1; /* This expands to push the footer down */
+}
+.card h3 { font-size: 20px; margin-bottom: 15px; color: #0F172A; }
+.card-content p { color: #64748B !important; margin-bottom: 20px; }
+
+/* The Footer Fix */
+.card-footer { 
+    margin-top: auto; /* Magic rule that keeps buttons aligned perfectly at the bottom */
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-top: 1px solid #F1F5F9;
+    padding-top: 20px;
+}
+.price-box {
+    display: flex;
+    flex-direction: column; /* Stacks old price cleanly above new price */
+    justify-content: center;
+}
+.old-price { text-decoration: line-through; color: #94A3B8; font-size: 14px; line-height: 1; margin-bottom: 4px; }
+.price { font-weight: 800; color: #BE123C; font-size: 22px; line-height: 1;}
+
+/* Blog Styles */
+.article-container { max-width: 800px; margin: 50px auto; padding: 0 20px; }
+.article-header { text-align: center; margin-bottom: 40px; }
+.article-header h1 { font-size: 40px; margin: 15px 0; color: #0F172A; line-height: 1.2; }
+.article-header p { color: #64748B !important; }
+.article-header img { width: 100%; border-radius: 10px; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.article-content h2 { margin: 30px 0 15px; color: #BE123C; } 
+.article-content p { margin-bottom: 20px; color: #334155; font-size: 18px; line-height: 1.8; }
+
+
+/* ========================================= */
+/* MOBILE RESPONSIVENESS (The "Sucks" Fix)   */
+/* ========================================= */
+@media (max-width: 768px) {
+    /* Fix Mobile Navbar */
+    nav { flex-direction: column; gap: 15px; padding: 15px 5%; }
+    .nav-links { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    
+    /* Fix Mobile Hero Image & Readability */
+    .hero {
+        height: auto;
+        padding: 60px 5%;
+        /* Changes gradient to go Top-to-Bottom on mobile so text is perfectly readable */
+        background: linear-gradient(to bottom, rgba(255,255,255,1) 40%, rgba(255,255,255,0.85) 100%), url('images/hero-bg.jpg') no-repeat center right / cover;
+    }
+    .hero h1 { font-size: 50px; } /* Scales down massive text for phones */
+    .hero p { font-size: 18px; }
+    .hero-btns { flex-direction: column; width: 100%; } /* Stacks buttons on phone */
+    .hero-btns .btn { width: 100%; text-align: center; }
+    
+    .section-header h1 { font-size: 32px; }
+    .article-header h1 { font-size: 30px; }
+}
+/* ========================================= */
+/* ACCOUNT MODAL (POPUP) STYLES              */
+/* ========================================= */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; 
+    z-index: 1000; 
+    left: 0; 
+    top: 0;
+    width: 100%; 
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.7); /* Dark semi-transparent overlay */
+    justify-content: center; 
+    align-items: center;
+}
+.modal-content {
+    background-color: #FFFFFF;
+    padding: 30px; 
+    border-radius: 12px;
+    width: 90%; 
+    max-width: 450px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+    position: relative;
+    text-align: center;
+    border-top: 5px solid #F59E0B; /* Yellow accent on top */
+}
+.close-btn {
+    position: absolute; 
+    top: 15px; 
+    right: 20px;
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #94A3B8;
+    cursor: pointer; 
+    transition: 0.3s;
+    line-height: 1;
+}
+.close-btn:hover { color: #BE123C; } /* Turns red on hover */
+.modal-content h2 { margin-bottom: 10px; color: #0F172A; }
+.bank-details { 
+    background: #F8FAFC; 
+    padding: 20px; 
+    border-radius: 8px; 
+    margin-top: 20px; 
+    border: 1px solid #E2E8F0; 
+    text-align: left;
+}
+.bank-details p { margin-bottom: 8px; color: #334155; font-size: 15px; }
+.bank-details span { color: #BE123C; font-weight: 700; font-family: monospace; font-size: 16px; }

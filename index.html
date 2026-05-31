@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Arabic Guide | Master the Language of the Quran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo"><span>ع</span> The Arabic Guide</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="blog.html">Blog</a>
+            <a href="#">Contact</a>
+        </div>
+        <a href="#" class="btn btn-outline" onclick="openModal(event)">Account</a>
+
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="badge">WATCH LEARN INSPIRE</span>
+            <h1>The Arabic<br>Guide</h1>
+            <p>“Learn the Arabic language, for it is part of your religion.”<br>Umar ibn Al-Khattab (رضي الله عنه)</p>
+            <div class="hero-btns">
+                <a href="courses.html" class="btn btn-primary">View Courses</a>
+                <a href="#" class="btn btn-outline">View Books</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="section-header">
+        <h1>Start Learning Today</h1>
+    </div>
+    
+    <div class="grid-container">
+        <!-- CTA 1: 1-on-1 Classes -->
+        <div class="card">
+            <div class="card-content">
+                <h3>1-on-1 Arabic Grammar</h3>
+                <p style="color: #ccc; margin-bottom: 15px; font-size: 14px;">2 classes per week. Personalized attention.</p>
+                <div class="card-footer">
+                    <span class="price">$70 / month</span>
+                    <a href="YOUR_CALENDLY_LINK_HERE" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA 2: Group Classes (Main focus) -->
+        <div class="card">
+            <div class="card-content">
+                <h3>Group Online Classes</h3>
+                <p style="color: #ccc; margin-bottom: 15px; font-size: 14px;">6-month batch. Interactive learning.</p>
+                <div class="card-footer">
+                    <span class="price">$50 / month</span>
+                    <a href="YOUR_STRIPE_LINK_HERE" class="btn btn-primary">Enroll in Batch</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA 3: Masterclass -->
+        <div class="card">
+            <div class="card-content">
+                <h3>Online Masterclass</h3>
+                <p style="color: #ccc; margin-bottom: 15px; font-size: 14px;">Self-paced video courses + PDF materials.</p>
+                <div class="card-footer">
+                    <span class="price">$100 once</span>
+                    <a href="YOUR_GUMROAD_LINK_HERE" class="btn btn-primary">Buy Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA 4: WhatsApp -->
+        <div class="card">
+            <div class="card-content">
+                <h3>Community Access</h3>
+                <p style="color: #ccc; margin-bottom: 15px; font-size: 14px;">Join our exclusive WhatsApp group.</p>
+                <div class="card-footer">
+                    <span class="price">$5 / month</span>
+                    <a href="YOUR_STRIPE_LINK_HERE" class="btn btn-primary">Join Group</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ACCOUNT MODAL POPUP -->
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Bank Details</h2>
+            <p style="color: #64748B; font-size: 14px;">For manual enrollments or direct transfers, please use the following details.</p>
+            
+            <div class="bank-details">
+                <p><strong>Account Title:</strong> Abdullah Khalid</p>
+                <p><strong>IBAN:</strong> <br><span>PK00 BANK 0123 4567 8901 23</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR MODAL -->
+    <script>
+        const modal = document.getElementById('accountModal');
+        
+        function openModal(e) {
+            e.preventDefault(); // Prevents the page from scrolling to the top
+            modal.style.display = 'flex';
+        }
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+        // Close modal if user clicks outside of the white box
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
